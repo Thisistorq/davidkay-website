@@ -130,7 +130,7 @@ img { max-width: 100%; display: block; }
    instead of overlaying it, so the image always stays fully visible. */
 .hero-wrap { position: relative; }
 .hero {
-  background-color: #000; background-size: cover; background-position: 75% 18%; background-repeat: no-repeat;
+  background-color: #000; background-image: url('images/gallery/conducting-hero-full.webp'); background-size: cover; background-position: 75% 18%; background-repeat: no-repeat;
   min-height: 100vh; min-height: 100dvh;
 }
 @media (max-width: 780px) {
@@ -297,3 +297,6 @@ section + section { border-top: 1px solid var(--line); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
 .footer-row a { text-decoration: none; color: rgba(245,242,236,0.7); }
 .footer-row a:hover { color: var(--cream); }
+
+/* Headshot tile on the media page: keep the face in frame. */
+.photo-tile img.pos-face { object-position: center 15%; }

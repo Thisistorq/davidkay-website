@@ -3,3 +3,16 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Security headers for every page, including admin. The CSP allows only this
+# site plus Google Fonts (data: images are for the admin photo previews).
+# No inline scripts, styles or style="" attributes: keep JS in script.js /
+# admin.js and CSS in styles.css / admin.css, or the browser will block it.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
